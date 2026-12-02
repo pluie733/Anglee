@@ -91,7 +91,7 @@ const z=n=>String(n).padStart(2,'0'),W=['Sunday','Monday','Tuesday','Wednesday',
 function tick(){const n=new Date();clk.textContent=z(n.getHours())+':'+z(n.getMinutes());sbt.textContent=clk.textContent;dt.textContent=z(n.getMonth()+1)+' / '+z(n.getDate());wd.textContent=W[n.getDay()]}
 tick();setInterval(tick,10000);
 let lw=0,lh=0;
-function fit(force){const iw=innerWidth,ih=Math.max(innerHeight,document.documentElement.clientHeight,(window.visualViewport&&visualViewport.height)||0,(screen&&screen.height)||0);if(!force&&iw===lw&&Math.abs(ih-lh)<120)return;lw=iw;lh=ih;
+function fit(force){const iw=innerWidth,vh=(window.visualViewport&&visualViewport.height)||0,ih=Math.round(vh||document.documentElement.clientHeight||innerHeight);if(!force&&iw===lw&&ih===lh)return;lw=iw;lh=ih;
 const k=Math.min(iw/393,ih/736),Wd=iw/k,Hd=ih/k,ex=Hd-852,t=ex>=0?0:Math.min(1,-ex/116),up=ex>0?ex*.45:0;
 scr.style.cssText+=`;width:${Wd}px;height:${Hd}px;transform:scale(${k})`;
 ui.style.left=(Wd-393)/2+'px';ui.style.height=Hd+'px';
@@ -99,7 +99,7 @@ const gT=326-26*t,pit=100-12*t;
 document.querySelectorAll('[data-t]').forEach(e=>e.style.top=(+e.dataset.t-22*t)+'px');
 document.querySelectorAll('[data-y]').forEach(e=>{const y=+e.dataset.y;e.style.top=(y==636?636-69*t+up:gT+Math.floor((y-326)/100)*pit+(y-326)%100+up)+'px'});
 document.querySelector('.sb').style.display=t>0?'none':''}
-fit(true);addEventListener('resize',()=>fit());addEventListener('orientationchange',()=>setTimeout(()=>fit(true),250));
+fit(true);addEventListener('resize',()=>fit(true));addEventListener('orientationchange',()=>setTimeout(()=>fit(true),250));if(window.visualViewport){visualViewport.addEventListener('resize',()=>fit(true));visualViewport.addEventListener('scroll',()=>fit(true));}
 /* 锁屏：禁止缩放、滚动、下拉、长按菜单 */
 ['gesturestart','gesturechange','gestureend','dblclick','contextmenu','dragstart','x'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{passive:false}));
 addEventListener('touchmove',e=>{e.target.closest&&e.target.closest('.sc')||e.preventDefault()},{passive:false});
