@@ -52,16 +52,16 @@ html,body{touch-action:manipulation!important}#scr{touch-action:manipulation!imp
 #sbr .sq{font:italic 16px/1.35 "Cormorant Garamond",serif;color:#666}#sbr .si{display:flex;flex-direction:column;gap:30px;color:#333}#sbr .si svg{width:44px;height:44px}
 #sbr .sk{font:500 22px/1.2 serif;letter-spacing:2px}#sbr .sy{font:15px/1.5 serif;margin-top:auto;color:#555;letter-spacing:1px}
 #mc{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
-#mh{height:292px;flex:none;position:relative;border-bottom:1.5px solid #cfcccb}
+#mh{height:calc(292px + var(--st,0px));flex:none;position:relative;border-bottom:1.5px solid #cfcccb}
 #mh .mb{position:absolute;inset:0;background-size:auto 170%;background-repeat:no-repeat;background-position:right top;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 60%);mask-image:linear-gradient(90deg,transparent 5%,#000 60%)}
-#mh .hr1{position:absolute;left:0;right:0;top:0;height:160px;border-bottom:1.5px solid #d3d0cf;display:flex;align-items:center;padding:34px 40px 0 24px;gap:24px}
+#mh .hr1{position:absolute;left:0;right:0;top:0;height:calc(160px + var(--st,0px));border-bottom:1.5px solid #d3d0cf;display:flex;align-items:center;padding:calc(34px + var(--st,0px)) 40px 0 24px;gap:24px}
 #bk{color:#555}#bk svg{width:46px;height:46px}
 .av{position:relative;width:96px;height:96px;flex:none}.av img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #aaa}.av:before{content:"";position:absolute;left:-14px;top:-24px;width:112px;height:34px;border:3px solid #c8c6c5;border-radius:50%;transform:rotate(-14deg);z-index:2}
 #mh .nm{font-size:46px;line-height:1.1;display:flex;flex-direction:column;flex:1}#mh .nm small{font:italic 23px "Cormorant Garamond",serif;color:#777;letter-spacing:2px;margin-top:6px}
 #mh .ico{display:flex;gap:34px;color:#222}#mh .ico svg{width:46px;height:46px}
-#mh .al{position:absolute;left:44px;top:196px;font:italic 500 78px/1 "Cormorant Garamond",serif;color:#555;opacity:.85}#mh .al small{position:absolute;left:215px;top:52px;font:500 23px serif;letter-spacing:7px;font-style:normal}
+#mh .al{position:absolute;left:44px;top:calc(196px + var(--st,0px));font:italic 500 78px/1 "Cormorant Garamond",serif;color:#555;opacity:.85}#mh .al small{position:absolute;left:215px;top:52px;font:500 23px serif;letter-spacing:7px;font-style:normal}
 #ms{flex:1;min-height:0;position:relative;z-index:1;padding:30px 60px 20px 52px}
-#mc .dc,#mc .dl{position:absolute;bottom:134px;mix-blend-mode:multiply;pointer-events:none;z-index:0;opacity:.45;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}#mc .dc{right:0;width:380px}#mc .dl{left:0;width:300px}
+#mc .dc,#mc .dl{position:absolute;bottom:100px;mix-blend-mode:multiply;pointer-events:none;z-index:0;opacity:.45;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}#mc .dc{right:0;width:380px}#mc .dl{left:0;width:300px}
 .dt{display:flex;justify-content:center;align-items:center;gap:26px;font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;color:#444;margin:6px 0 34px}.dt i{font-style:normal;color:#666;font-size:26px}.dt:before,.dt:after{content:"";width:60px;border-top:1.5px solid #aaa}
 .rw{display:flex;gap:26px;margin:0 0 38px;align-items:flex-start}.rw.u{justify-content:flex-end;align-items:flex-end}.rw .ca{width:78px;height:78px;border-radius:50%;object-fit:cover;border:2px solid #aaa;flex:none;margin-top:8px}
 .bb{position:relative;max-width:64%;padding:20px 34px;font-size:34px;line-height:1.55;border:1.8px solid #b0adac;border-radius:12px;background:rgba(244,243,242,.92);box-shadow:0 2px 6px rgba(0,0,0,.05);margin-top:0}.bb i{display:block;font:italic 23px/1.4 "Cormorant Garamond",serif;color:#999;margin-top:4px}
@@ -69,11 +69,11 @@ html,body{touch-action:manipulation!important}#scr{touch-action:manipulation!imp
 .bb.m{background:#6a6968;color:#f1efee;border-color:#555;border-radius:6px 12px 12px 6px}.bb.m:before{content:"";position:absolute;right:-14px;bottom:26px;border:14px solid transparent;border-left-color:#6a6968;border-right:0}
 .uc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}.uc .me{font:500 20px "Cormorant Garamond",serif;letter-spacing:2px;color:#444}.uc img{width:88px;height:88px;object-fit:cover;border:2px solid #999;outline:2px solid #ccc;outline-offset:3px}
 .ft2{text-align:center;font:italic 36px "Cormorant Garamond",serif;color:#777;margin:34px 0 10px;letter-spacing:2px}.ft2 span{font-style:normal;color:#aaa;letter-spacing:12px;margin:0 22px}
-#ib{height:134px;flex:none;min-width:0;overflow:hidden;border-top:1.5px solid #cfcccb;display:flex;align-items:center;gap:26px;padding:0 28px 0 22px;gap:18px;position:relative;z-index:2;background:rgba(236,234,234,.96)}
-#ib .pl{flex:none}#ib .pl svg{width:56px;height:56px;color:#444}#ib .ip{flex:1;min-width:0;height:84px;border:1.8px solid #b0adac;border-radius:42px;display:flex;align-items:center;padding:0 12px 0 30px;background:rgba(244,243,242,.9);gap:12px}
-#in{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;font:30px "Noto Serif SC",serif;color:#222;-webkit-appearance:none}#in::placeholder{color:#999}
-#ib .ch{display:flex;white-space:nowrap;align-items:center;border:1.8px solid #aaa;border-radius:6px;font-size:28px;color:#333;flex:none}#ib .ch span{padding:10px 12px}#ib .ch i{width:1.5px;height:30px;background:#aaa}
-#sn{width:96px;height:96px;border-radius:50%;background:#6d6b6b;box-shadow:0 0 0 3px rgba(109,107,107,.25);cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}#sn svg{width:46px;height:46px}#sn:active{opacity:.7}
+#ib{height:100px;flex:none;min-width:0;overflow:hidden;border-top:1.5px solid #cfcccb;display:flex;align-items:center;gap:26px;padding:0 26px 0 22px;gap:16px;position:relative;z-index:2;background:rgba(236,234,234,.96)}
+#ib .pl{flex:none}#ib .pl svg{width:48px;height:48px;color:#444}#ib .ip{flex:1;min-width:0;height:68px;border:1.8px solid #b0adac;border-radius:34px;display:flex;align-items:center;padding:0 12px 0 30px;background:rgba(244,243,242,.9);gap:12px}
+#in{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;font:28px "Noto Serif SC",serif;color:#222;-webkit-appearance:none}#in::placeholder{color:#999}
+#ib .ch{display:flex;white-space:nowrap;align-items:center;border:1.8px solid #aaa;border-radius:6px;font-size:28px;color:#333;flex:none}#ib .ch span{padding:6px 12px}#ib .ch i{width:1.5px;height:30px;background:#aaa}
+#sn{width:74px;height:74px;border-radius:50%;background:#6d6b6b;box-shadow:0 0 0 3px rgba(109,107,107,.25);cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}#sn svg{width:36px;height:36px}#sn:active{opacity:.7}
 #sh{position:absolute;right:10px;top:56px;background:#f4f2f1;border:1px solid #bbb;border-radius:8px;z-index:98;display:none;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)}#sh.on{display:block}#sh div{padding:11px 18px}#sh div+div{border-top:1px solid #ddd}
 </style></head><body>
 <div id="scr"><div id="ui">
@@ -139,7 +139,7 @@ const rm=()=>{const c=CT[cur],L=M[c.n]||(M[c.n]=[]),ca=AV[c.c||c.a];let h='',p=0
 h+=m.r=='u'?`<div class="rw u"><div class="bb m">${esc(m.x)}</div><div class="uc"><div class="me">ME · ${fe}</div><img src="${AV.us}"></div></div>`:`<div class="rw"><img class="ca" src="${ca}"><div class="bb c">${esc(m.x)}${EN[m.x]?'<i>'+EN[m.x]+'</i>':''}</div></div>`});
 if(busy)h+=`<div class="rw"><img class="ca" src="${ca}"><div class="bb c">……</div></div>`;
 $('#ms').innerHTML=h+'<div class="ft2"><span>· · ·</span>'+fe+' Still with you<span>· · ·</span></div>';$('#ms').scrollTop=1e9};
-const fitc=()=>{const k=$('#chat'),w=k.clientWidth,h=k.clientHeight;if(!w)return;const q=w/1087,v=$('#cv');v.style.height=h/q+'px';v.style.transform='scale('+q+')'};
+const fitc=()=>{const k=$('#chat'),w=k.clientWidth,h=k.clientHeight;if(!w)return;const q=w/1087,v=$('#cv');v.style.height=h/q+'px';v.style.transform='scale('+q+')';const pb=document.createElement('div');pb.style.cssText='position:fixed;top:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden';document.body.appendChild(pb);let st=pb.offsetHeight;pb.remove();if(!st&&matchMedia('(pointer:coarse)').matches)st=47;const kk=scr.offsetWidth?scr.getBoundingClientRect().width/scr.offsetWidth:1;v.style.setProperty('--st',Math.round(st/(q*kk))+'px')};
 new ResizeObserver(fitc).observe($('#chat'));
 const up=(c,x,m)=>{c.l=x;const d=new Date();c.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');sv2()};
 const oc=i=>{cur=i;const c=CT[i];c.u=0;sv2();$('#ha').src=AV[c.c||c.a];$('#hn').textContent=c.n;$('#p1').classList.remove('on');$('#p2').classList.add('on');fitc();rm()};
