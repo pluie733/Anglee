@@ -438,6 +438,13 @@ html,body{touch-action:manipulation!important}#scr{touch-action:manipulation!imp
 #ms .rw.u{justify-content:flex-end!important;padding:0 34px 0 0!important}
 #ms .rw::after{display:none!important}
 #ms .rw .cav,#ms .rw .uav{flex:none}
+/* 修复：用户侧消息行被压成窄条/气泡竖排/头像居中 */
+#ms .rw{width:100%!important;flex-direction:row!important;align-items:flex-start!important}
+#ms .rw.u{justify-content:flex-end!important;align-items:flex-start!important}
+#ms .rw>.bb{flex:0 0 auto!important;width:fit-content;min-width:0;max-width:min(680px,calc(100% - 200px))!important;overflow-wrap:anywhere;word-break:normal}
+#ms .rw>.cdx,#ms .rw>.crd,#ms .rw>.fa,#ms .rw>.vw{flex:none!important;align-self:flex-start}
+#ms .rw.u>.uav,#ms .rw>.cav{align-self:flex-start!important;flex:none!important}
+#ms .sent{align-self:auto}
 </style></head><body>
 <div id="scr"><div id="ui">
 <div class="sb"><span id="sbt"></span><span style="font-size:12px">▂▄▆ 100%</span></div>
@@ -459,7 +466,7 @@ let lw=0,lh=0;
 const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(pr);const ps=document.createElement('div');ps.style.cssText='position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(ps);const pb=document.createElement('div');pb.style.cssText='position:fixed;left:0;top:0;width:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(pb);const pt=document.createElement('div');pt.style.cssText='position:fixed;left:0;top:0;width:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.appendChild(pt);
 function fullH(){const vv=window.visualViewport,sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;const c=[innerHeight,vv?vv.height+(vv.offsetTop||0):0,document.documentElement.clientHeight].filter(x=>x>200);if(sa)c.push(pr.offsetHeight);let h=Math.max(0,...c);if(sa){const sw=Math.min(screen.width,screen.height),sh=Math.max(screen.width,screen.height);if(sw&&Math.abs(innerWidth-sw)<=1)h=Math.max(h,sh)}
 /* 修正：部分环境上报的高度少了状态栏高度（约59px），导致底部露出灰底；差值≈顶部安全区时补回 */
-{const top=pt.offsetHeight,sw2=Math.min(screen.width,screen.height),sh2=Math.max(screen.width,screen.height),gap=sh2-h;if(top>0&&sw2&&Math.abs(innerWidth-sw2)<=1&&gap>0&&Math.abs(gap-top)<=6)h=sh2}
+{const top=pt.offsetHeight,sw2=Math.min(screen.width,screen.height),sh2=Math.max(screen.width,screen.height),gap=sh2-h;if(top>0&&sw2&&Math.abs(innerWidth-sw2)<=1&&gap>0&&(Math.abs(gap-top)<=6||(sa&&gap<=70)))h=sh2}
 return Math.round(h)}
 function fit(force){const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.closest&&ae.closest('#set,#cc'))return;const iw=innerWidth,vh=(window.visualViewport&&visualViewport.height)||0,ih=fullH();const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,sH=Math.max(screen.height||0,screen.width||0);if(!force&&iw===lw&&ih===lh)return;lw=iw;lh=ih;
 const k=Math.min(iw/393,ih/736),Wd=iw/k,Hd=ih/k,ex=Hd-852,t=ex>=0?0:Math.min(1,-ex/116),up=ex>0?ex*.45:0;
