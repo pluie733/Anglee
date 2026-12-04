@@ -317,33 +317,6 @@ html,body{touch-action:manipulation!important}#scr{touch-action:manipulation!imp
 #lt{top:0!important;height:calc(var(--st,0px) + 114px)!important;background-size:1087px 100%!important}
 #lm{display:none!important}
 .ft2{display:none}
-
-/* ===== 底部安全区修复：避免 iPhone Home Indicator / 底部手势条遮挡 ===== */
-.xp .nb{
-  height:calc(142px + var(--sb, 0px));
-  padding-bottom:var(--sb, 0px);
-  box-sizing:border-box;
-}
-.xp .nb .hi{
-  bottom:calc(10px + var(--sb, 0px));
-}
-.xp .mn{
-  height:calc(130px + var(--sb, 0px));
-  padding-bottom:var(--sb, 0px);
-  box-sizing:border-box;
-}
-.xp .mn .hi{
-  bottom:calc(8px + var(--sb, 0px));
-}
-.xp .mp{
-  bottom:calc(138px + var(--sb, 0px));
-}
-/* 页面滚动内容预留底部导航与安全区，不让最后一行被压住 */
-.xp .xs{
-  padding-bottom:calc(12px + var(--sb, 0px));
-  scroll-padding-bottom:calc(154px + var(--sb, 0px));
-}
-
 </style><style id="kx">
 .kx{font-family:"Noto Serif SC","Songti SC",serif;color:#2b2b2e}.kx *{-webkit-user-select:none;user-select:none}.kx input,.kx textarea,.kx [contenteditable=true]{-webkit-user-select:text;user-select:text}
 .kcard{position:absolute;background:rgba(250,249,250,.82);border:1.5px solid rgba(255,255,255,.9);border-radius:34px;box-shadow:0 6px 22px rgba(70,64,70,.07)}
@@ -438,13 +411,25 @@ html,body{touch-action:manipulation!important}#scr{touch-action:manipulation!imp
 #ms .rw.u{justify-content:flex-end!important;padding:0 34px 0 0!important}
 #ms .rw::after{display:none!important}
 #ms .rw .cav,#ms .rw .uav{flex:none}
-/* 修复：用户侧消息行被压成窄条/气泡竖排/头像居中 */
-#ms .rw{width:100%!important;flex-direction:row!important;align-items:flex-start!important}
-#ms .rw.u{justify-content:flex-end!important;align-items:flex-start!important}
-#ms .rw>.bb{flex:0 0 auto!important;width:fit-content;min-width:0;max-width:min(680px,calc(100% - 200px))!important;overflow-wrap:anywhere;word-break:normal}
-#ms .rw>.cdx,#ms .rw>.crd,#ms .rw>.fa,#ms .rw>.vw{flex:none!important;align-self:flex-start}
-#ms .rw.u>.uav,#ms .rw>.cav{align-self:flex-start!important;flex:none!important}
-#ms .sent{align-self:auto}
+
+/* Angle chat controls + sticker import */
+#ib:not(.hv) #sn,#ib.hv #sn{display:flex!important;left:820px!important;top:27px!important;width:76px!important;height:66px!important;border-radius:16px!important;background:#777!important;box-shadow:none!important;font-size:15px!important}
+#ib #sn svg{display:none!important}
+#ib #sn::after{content:'CHAR\A 回复';white-space:pre;text-align:center;line-height:1.25;font-size:14px}
+#in{width:650px!important}
+#ib.hv .pl{display:flex!important}
+#ib .pl,#ib .emo,#ib .vc,#sn{z-index:8}
+#pn .sticker-panel{position:absolute;inset:0;padding:18px 24px 24px;box-sizing:border-box;background:#f4f3f4;overflow:hidden}
+#pn .sticker-head{height:54px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #dedcde;margin-bottom:12px;color:#555;font-size:22px}
+#pn .sticker-head button{border:1px solid #d5d2d5;background:#fff;border-radius:18px;padding:8px 16px;color:#555;font:inherit}
+#pn .sticker-head .active{background:#454347;color:#fff;border-color:#454347}
+#pn .sticker-scroll{height:calc(100% - 72px);overflow-y:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-content:start;padding:8px 2px 18px;box-sizing:border-box}
+#pn .sticker-cell{height:132px;border:1px solid #e4e1e4;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pn .sticker-cell img{max-width:100%;max-height:100%;object-fit:contain}
+#pn .sticker-empty{grid-column:1/-1;text-align:center;color:#999;padding:55px 0;font-size:20px}
+#pn .emoji-grid{height:calc(100% - 72px);overflow:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-content:start;padding:10px}
+#pn .emoji-grid span{font-size:38px;text-align:center;padding:8px 0}
+.pim.sticker-img{width:190px;height:190px;object-fit:contain;background:transparent}
 </style></head><body>
 <div id="scr"><div id="ui">
 <div class="sb"><span id="sbt"></span><span style="font-size:12px">▂▄▆ 100%</span></div>
@@ -466,7 +451,7 @@ let lw=0,lh=0;
 const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(pr);const ps=document.createElement('div');ps.style.cssText='position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(ps);const pb=document.createElement('div');pb.style.cssText='position:fixed;left:0;top:0;width:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(pb);const pt=document.createElement('div');pt.style.cssText='position:fixed;left:0;top:0;width:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.appendChild(pt);
 function fullH(){const vv=window.visualViewport,sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;const c=[innerHeight,vv?vv.height+(vv.offsetTop||0):0,document.documentElement.clientHeight].filter(x=>x>200);if(sa)c.push(pr.offsetHeight);let h=Math.max(0,...c);if(sa){const sw=Math.min(screen.width,screen.height),sh=Math.max(screen.width,screen.height);if(sw&&Math.abs(innerWidth-sw)<=1)h=Math.max(h,sh)}
 /* 修正：部分环境上报的高度少了状态栏高度（约59px），导致底部露出灰底；差值≈顶部安全区时补回 */
-{const top=pt.offsetHeight,sw2=Math.min(screen.width,screen.height),sh2=Math.max(screen.width,screen.height),gap=sh2-h;if(top>0&&sw2&&Math.abs(innerWidth-sw2)<=1&&gap>0&&(Math.abs(gap-top)<=6||(sa&&gap<=70)))h=sh2}
+{const top=pt.offsetHeight,sw2=Math.min(screen.width,screen.height),sh2=Math.max(screen.width,screen.height),gap=sh2-h;if(top>0&&sw2&&Math.abs(innerWidth-sw2)<=1&&gap>0&&Math.abs(gap-top)<=6)h=sh2}
 return Math.round(h)}
 function fit(force){const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.closest&&ae.closest('#set,#cc'))return;const iw=innerWidth,vh=(window.visualViewport&&visualViewport.height)||0,ih=fullH();const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,sH=Math.max(screen.height||0,screen.width||0);if(!force&&iw===lw&&ih===lh)return;lw=iw;lh=ih;
 const k=Math.min(iw/393,ih/736),Wd=iw/k,Hd=ih/k,ex=Hd-852,t=ex>=0?0:Math.min(1,-ex/116),up=ex>0?ex*.45:0;
@@ -521,7 +506,7 @@ const sk=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,PI={"实时位置":'<circle cx
 const bub=(m,i,u,ca)=>{const c=u?'m':'c',k=m.k;
 if(k=='tf'){const s=m.st;return `<div class="crd tf" data-i="${i}"><div class="ka">${u?'转账给对方':'转账给你'}</div><div class="kb">¥${m.a}</div>${sk('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>')}<div class="kc">${s?'已收款':u?'待对方收款':'待收款 · 点击收款'}</div></div>`}
 if(k=='rp')return `<div class="crd rp" data-i="${i}">${sk('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div class="ka">发了一个红包</div><div class="kc">${m.st?(u?'已被领取':'已领取 ¥'+m.a):u?'等待对方领取':'点击领取'}</div></div>`;
-if(k=='img')return `<div class="bb ${c}" style="padding:10px"><img class="pim" src="${m.d}"></div>`;
+if(k=='img')return `<div class="bb ${c}" style="padding:${m.sticker?4:10}px;background:${m.sticker?'transparent':''};box-shadow:${m.sticker?'none':''}"><img class="pim ${m.sticker?'sticker-img':''}" src="${m.d}"></div>`;
 if(k=='file'){const ex=(m.n.split('.').pop()||'').toLowerCase(),zp=/^(zip|rar|7z|gz|tar)$/.test(ex),P=u?{w:910,h:320,bg:'fu',ix:142,iy:103,tx:290,ty:92,sx:290,sy:171,rx:768,ry:128}:{w:900,h:315,bg:'fc',ix:130,iy:108,tx:277,ty:96,sx:277,sy:176,rx:743,ry:133};
 const ic=zp?'<svg viewBox="0 0 40 50" width="90" height="112" style="left:'+P.ix+'px;top:'+(P.iy-6)+'px"><path d="M6 3h18l11 11v29a4 4 0 01-4 4H6a4 4 0 01-4-4V7a4 4 0 014-4z" fill="#c4c4c9"/><path d="M24 3v11h11z" fill="#adadb3"/><path d="M14 8h4M18 12h4M14 16h4M18 20h4" stroke="#f1f1f3" stroke-width="2"/><rect x="13" y="26" width="10" height="12" rx="3" fill="#f1f1f3"/></svg>':'<svg viewBox="0 0 40 50" width="90" height="112" style="left:'+P.ix+'px;top:'+(P.iy-6)+'px"><path d="M6 3h18l11 11v29a4 4 0 01-4 4H6a4 4 0 01-4-4V7a4 4 0 014-4z" fill="#cfcfd3"/><path d="M24 3v11h11z" fill="#b8b8be"/><path d="M10 26h20M10 33h20" stroke="#f3f3f5" stroke-width="3.5" stroke-linecap="round"/></svg>';
 const ri='<svg viewBox="0 0 24 24" width="54" height="54" style="left:'+P.rx+'px;top:'+P.ry+'px" fill="none" stroke="#8a8a8e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/>'+(u?'<path d="M7.5 12.5l3 3 6-6.5"/>':'<path d="M12 7v9M8.5 12.5l3.5 3.5 3.500-3.500"/>')+'</svg>';
@@ -595,9 +580,14 @@ const pnA={照片:()=>pick(0,f=>cmp(f,d=>put({k:'img',d,x:'[图片]'}))),拍摄:
 转账:()=>{const a=amt('转账金额（元）');if(!a)return;const c=CT[cur],m=put({k:'tf',a,x:'[转账 ¥'+a+']'});later(m,c)},
 名片:()=>openCp(),
 收藏:()=>tt('暂无收藏内容'),生图:()=>tt('生图功能即将开放'),
-表情:()=>{$('#pn').innerHTML='<div class="em">'+EMJ.map(e=>`<span data-e="${e}">${e}</span>`).join('')+'</div>'}};
+表情:()=>renderStickerPanel()};
+const STKEY='angle_chat_stickers_v1';
+const getStickers=()=>{try{return JSON.parse(localStorage.getItem(STKEY)||'[]')}catch(e){return []}};
+const saveStickers=a=>{try{localStorage.setItem(STKEY,JSON.stringify(a));return true}catch(e){tt('表情包存储空间不足，请减少图片数量');return false}};
+const renderStickerPanel=(tab='stickers')=>{const a=getStickers();$('#pn').innerHTML=`<div class="sticker-panel"><div class="sticker-head"><button data-stab="stickers" class="${tab==='stickers'?'active':''}">我的表情</button><button data-stab="emoji" class="${tab==='emoji'?'active':''}">系统表情</button><span style="flex:1"></span><button data-sticker-import>＋ 导入图片</button></div>${tab==='emoji'?`<div class="emoji-grid">${EMJ.map(e=>`<span data-e="${e}">${e}</span>`).join('')}</div>`:`<div class="sticker-scroll">${a.length?a.map(x=>`<div class="sticker-cell" data-sticker-id="${x.id}"><img src="${x.d}" alt="${(x.n||'表情包').replace(/[&<>"']/g,'')}"></div>`).join(''):'<div class="sticker-empty">还没有表情包，点击右上角「导入图片」添加</div>'}</div>`}</div>`};
+const importStickers=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.multiple=true;f.onchange=()=>{const files=[...(f.files||[])];if(!files.length)return;const old=getStickers();let done=0,failed=0;files.slice(0,40).forEach(file=>{if(!file.type.startsWith('image/')){failed++;return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,420/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const d=cv.toDataURL('image/webp',.78);old.push({id:'st'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:file.name,d});done++;if(done+failed===files.length||done+failed===Math.min(files.length,40)){if(saveStickers(old)){renderStickerPanel();tt('已导入 '+done+' 张表情包')}}};im.onerror=()=>{failed++;if(done+failed===files.length)tt('部分图片无法读取')};im.src=rd.result};rd.onerror=()=>{failed++;if(done+failed===files.length)tt('部分图片导入失败')};rd.readAsDataURL(file)})};f.click()};
 $('#ib .pl').onclick=e=>{e.stopPropagation();const cv=$('#cv');pnG();cv.classList.toggle('po');if(cv.classList.contains('po'))$('#ms').scrollTop=1e9};
-$('#pn').onclick=e=>{e.stopPropagation();const em=e.target.closest('[data-e]');if(em){$('#in').value+=em.dataset.e;return}const it=e.target.closest('[data-k]');if(!it)return;const k=it.dataset.k;if(k!='表情')$('#cv').classList.remove('po');pnA[k]()};
+$('#pn').onclick=e=>{e.stopPropagation();const tab=e.target.closest('[data-stab]');if(tab)return renderStickerPanel(tab.dataset.stab);if(e.target.closest('[data-sticker-import]'))return importStickers();const st=e.target.closest('[data-sticker-id]');if(st){const x=getStickers().find(q=>q.id===st.dataset.stickerId);if(x){put({k:'img',d:x.d,x:'[表情包] '+(x.n||''),sticker:1});$('#cv').classList.remove('po')}return}const em=e.target.closest('[data-e]');if(em){$('#in').value+=em.dataset.e;$('#in').focus();return}const it=e.target.closest('[data-k]');if(!it)return;const k=it.dataset.k;if(k!='表情')$('#cv').classList.remove('po');pnA[k]()};
 $('#in').addEventListener('focus',()=>$('#cv').classList.remove('po'));
 $('#bk').addEventListener('click',()=>$('#cv').classList.remove('po'));
 $('#ms').addEventListener('click',e=>{const d=e.target.closest('.crd');if(!d)return;const c=CT[cur],m=(M[c.n]||[])[+d.dataset.i];if(!m||m.r!='c'||m.st)return;m.st=1;sv2();tt(m.k=='tf'?'已收款 ¥'+m.a:'已领取红包 ¥'+m.a);rm()});
@@ -605,7 +595,7 @@ $('#vc').onclick=e=>{e.stopPropagation();vm=!vm;$('#vc').classList.toggle('on',v
 $('#ms').addEventListener('click',e=>{const a=e.target.closest('.va');if(!a)return;const c=CT[cur],m=(M[c.n]||[])[+a.dataset.i];if(!m)return;m.o=m.o?0:1;sv2();const y=$('#ms').scrollTop;rm();$('#ms').scrollTop=y});
 $('#sn').onclick=rep;
 const hv=()=>$('#ib').classList.toggle('hv',!!$('#in').value.trim());['input','keyup','change','click'].forEach(v=>{$('#ib').addEventListener(v,()=>setTimeout(hv,40));$('#pn').addEventListener(v,()=>setTimeout(hv,40))});
-$('#emo').onclick=e=>{e.stopPropagation();const cv=$('#cv');if(cv.classList.contains('po')&&$('#pn .em')){cv.classList.remove('po');return}cv.classList.add('po');pnA['表情']();$('#ms').scrollTop=1e9};
+$('#emo').onclick=e=>{e.stopPropagation();const cv=$('#cv');if(cv.classList.contains('po')&&$('#pn .sticker-panel')){cv.classList.remove('po');return}cv.classList.add('po');renderStickerPanel();$('#ms').scrollTop=1e9};
 $('#in').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing&&e.keyCode!=229){e.preventDefault();snd()}};
 $('#mn').onclick=e=>{e.stopPropagation();$('#sh').classList.toggle('on')};
 document.addEventListener('click',()=>$('#sh').classList.remove('on'));
